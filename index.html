@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đánh giá hạnh kiểm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Đánh giá hạnh kiểm</h1>
+    <p id="storage-error" class="banner error" role="alert" hidden>Không lưu được dữ liệu. Thay đổi sẽ mất khi tải lại trang.</p>
+    <p id="data-error" class="banner error" role="alert" hidden>Dữ liệu cũ không đọc được, đã bắt đầu lại.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel list-panel">
+      <h2>Danh sách học sinh</h2>
+      <input type="search" id="search-input" placeholder="Tìm học sinh">
+      <form id="student-form" class="student-form">
+        <input id="student-name" type="text" placeholder="Tên học sinh" autocomplete="off">
+        <button id="add-student" type="submit" disabled>Thêm</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <ul id="student-list" class="student-list"></ul>
+    </section>
+
+    <section class="panel score-panel">
+      <h2>Chấm điểm</h2>
+      <p id="score-empty" hidden>Chưa chọn học sinh</p>
+      <fieldset id="score-fieldset" disabled>
+        <legend>Chấm điểm</legend>
+        <div id="score-result" class="score-result" aria-live="polite">
+          <output id="score-total" for="score-chuyen-can">0</output>
+          <output id="score-class" for="score-chuyen-can">Yếu</output>
+        </div>
+        <div class="scores-grid">
+          <div class="score-field">
+            <label for="score-chuyen-can">Chuyên cần</label>
+            <input type="number" id="score-chuyen-can" class="score-input" data-score="chuyenCan" min="0" max="20" step="1">
+          </div>
+          <div class="score-field">
+            <label for="score-ky-luat">Kỷ luật</label>
+            <input type="number" id="score-ky-luat" class="score-input" data-score="kyLuat" min="0" max="20" step="1">
+          </div>
+          <div class="score-field">
+            <label for="score-y-thuc-hoc-tap">Ý thức học tập</label>
+            <input type="number" id="score-y-thuc-hoc-tap" class="score-input" data-score="yThucHocTap" min="0" max="20" step="1">
+          </div>
+          <div class="score-field">
+            <label for="score-ve-sinh">Vệ sinh</label>
+            <input type="number" id="score-ve-sinh" class="score-input" data-score="veSinh" min="0" max="20" step="1">
+          </div>
+          <div class="score-field">
+            <label for="score-hoat-dong">Hoạt động tập thể</label>
+            <input type="number" id="score-hoat-dong" class="score-input" data-score="hoatDong" min="0" max="20" step="1">
+          </div>
+          <div class="score-field note-field">
+            <label for="student-note">Nhận xét</label>
+            <textarea id="student-note" rows="3" placeholder="Nhận xét"></textarea>
+          </div>
+          <button id="save-note" type="button" disabled>Lưu nhận xét</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="panel aggregate">
+      <h2>Bảng tổng hợp</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên</th>
+              <th>Tổng điểm</th>
+              <th>Xếp loại</th>
+              <th>Nhận xét</th>
+            </tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+        </table>
+      </div>
+      <button id="export-csv" type="button" disabled>Xuất CSV</button>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
